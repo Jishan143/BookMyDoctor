@@ -47,14 +47,15 @@ function Register() {
   };
 
   const formSubmit = async (e) => {
+    console.log("Form Submit called");
     try {
+      console.log("Reached before preventDefault")
       e.preventDefault();
-
+      console.log("Reached after preventDefault");
       if (loading) return;
-      if (file === "") return;
-
-      const { firstname, lastname, email, password, confpassword } =
-        formDetails;
+      // if (file === "") return;
+      console.log("Reached before body")
+      const { firstname, lastname, email, password, confpassword } = formDetails;
       if (!firstname || !lastname || !email || !password || !confpassword) {
         return toast.error("Input field should not be empty");
       } else if (firstname.length < 3) {
@@ -67,6 +68,7 @@ function Register() {
         return toast.error("Passwords do not match");
       }
 
+      console.log("Reached before api call")
       await toast.promise(
         axios.post("/user/register", {
           firstname,
@@ -82,6 +84,7 @@ function Register() {
           loading: "Registering user...",
         }
       );
+      console.log("Reached after api call")
       return navigate("/login");
     } catch (error) {}
   };
@@ -117,13 +120,6 @@ function Register() {
             placeholder="Enter your email"
             value={formDetails.email}
             onChange={inputChange}
-          />
-          <input
-            type="file"
-            onChange={(e) => onUpload(e.target.files[0])}
-            name="profile-pic"
-            id="profile-pic"
-            className="form-input"
           />
           <input
             type="password"

@@ -1,19 +1,20 @@
-const { MongoClient } = require("mongodb");
+require("dotenv").config(); 
+
 const mongoose = require("mongoose");
 mongoose.set("strictQuery", false);
-require("dotenv").config();
 
-const client = mongoose
-  .connect(process.env.MONGO_URI, {
-    useNewUrlParser: true,
-  })
-  .then(() => {
-    console.log("DB connected");
-  })
-  .catch((error) => {
-    console.log("Error: ", error);
+const mongoURI = process.env.MONGO_URI;
 
-    return error;
-  });
+mongoose.connect(mongoURI, {
+  useNewUrlParser: true,
+  useUnifiedTopology: true,
+})
+.then(() => {
+  console.log("✅ MongoDB connected successfully");
+})
+.catch((error) => {
+  console.log("mongouri: ", mongoURI);
+  console.error("❌ MongoDB connection error:", {error});
+});
 
-module.exports = client;
+module.exports = mongoose;
